@@ -12,6 +12,13 @@ Start built backend: `npm run start:server`
 
 Preview delivery captures email content without sending. Set DELIVERY_MODE=smtp and SMTP_* to send.
 
+## Production email configuration
+
+Copy `.env.example` to `.env`, set `DELIVERY_MODE=smtp`, and provide `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `SENDER_EMAIL`. `RECEIVING_EMAIL` defaults to
+`jameric18@yahoo.com`. Set `ALLOWED_ORIGIN` to the exact frontend origin and `VITE_API_URL` to
+the public backend origin. Real delivery cannot be verified until SMTP credentials are supplied.
+
 
 React/Vite/TypeScript multi-page website.
 

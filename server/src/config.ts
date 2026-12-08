@@ -20,7 +20,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const port = Number(env.PORT || 3001);
   const allowedOrigin = env.ALLOWED_ORIGIN || 'http://localhost:5173';
   const sender = env.SENDER_EMAIL || '';
-  const recipient = env.RECEIVING_EMAIL || '';
+  const recipient = env.RECEIVING_EMAIL || 'jameric18@yahoo.com';
   const cfg: Config = { port, allowedOrigin, deliveryMode, sender, recipient };
   if (deliveryMode === 'smtp') {
     cfg.smtp = {

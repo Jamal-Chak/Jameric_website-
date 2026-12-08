@@ -11,6 +11,16 @@ export interface EnquiryInput {
 export const ALLOWED_SERVICES = ['generator-repairs', 'generator-servicing', 'fault-finding', 'general'] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const cleanText = (value: unknown) => {
+  if (typeof value !== 'string') return '';
+  return Array.from(value)
+    .filter((character) => {
+      const code = character.charCodeAt(0);
+      return code >= 32 && code !== 127;
+    })
+    .join('')
+    .trim();
+};
 
 export function validateEnquiry(input: unknown, allowedServices: readonly string[] = ALLOWED_SERVICES) {
   const errors: Record<string, string[]> = {};
@@ -18,12 +28,12 @@ export function validateEnquiry(input: unknown, allowedServices: readonly string
     return { ok: false as const, errors: { form: ['Invalid request body'] } };
   }
   const o = input as Record<string, unknown>;
-  const name = typeof o.name === 'string' ? o.name.trim() : '';
-  const email = typeof o.email === 'string' ? o.email.trim() : '';
-  const phone = typeof o.phone === 'string' ? o.phone.trim() : '';
-  const service = typeof o.service === 'string' ? o.service.trim() : '';
-  const model = typeof o.model === 'string' ? o.model.trim() : '';
-  const message = typeof o.message === 'string' ? o.message.trim() : '';
+  const name = cleanText(o.name);
+  const email = cleanText(o.email);
+  const phone = cleanText(o.phone);
+  const service = cleanText(o.service);
+  const model = cleanText(o.model);
+  const message = cleanText(o.message);
   const honeypot = typeof o.honeypot === 'string' ? o.honeypot : '';
 
   if (!name || name.length < 1 || name.length > 100) errors.name = ['Name is required (1-100 chars)'];

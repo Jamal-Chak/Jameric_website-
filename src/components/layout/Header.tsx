@@ -19,7 +19,6 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
@@ -32,8 +31,10 @@ export default function Header() {
     setOpen(false);
   };
 
+  const headerClass = scrolled ? 'site-header scrolled' : 'site-header';
+
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header className={headerClass}>
       <nav className="nav" aria-label="Main navigation">
         <Link className="brand" to="/">
           <b>ϟ</b>
@@ -45,6 +46,7 @@ export default function Header() {
           <button className="link-btn" onClick={() => goSection('#process')} style={{background:'none',border:0,cursor:'pointer',font:'inherit',padding:0}}>How it works</button>
         </div>
         <a className="btn dark" href={business.phoneHref}>Call us <span>↗</span></a>
+        <a className="btn" href={business.whatsappHref} target="_blank" rel="noreferrer">WhatsApp <span>↗</span></a>
         <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>☰</button>
       </nav>
       {open && (

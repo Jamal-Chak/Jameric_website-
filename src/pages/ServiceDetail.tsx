@@ -27,6 +27,14 @@ export default function ServiceDetail() {
         <p>{service.description}</p>
       </div>
       <section className="container section" style={{ paddingTop: 0 }}>
+        <div className="service-detail-hero">
+          <img
+            src={service.slug === 'generator-repairs' ? '/images/services/generator-repair.jpg' : service.slug === 'generator-servicing' ? '/images/services/generator-servicing.jpg' : '/images/detail/generator-diagnostics.jpg'}
+            alt={service.slug === 'generator-repairs' ? 'Professional technician inspecting generator mechanical components' : service.slug === 'generator-servicing' ? 'Technician performing equipment preventive maintenance' : 'Generator diagnostic control panel and electrical connections'}
+            width={1600}
+            height={1067}
+          />
+        </div>
         <div className="detail-grid">
           <div className="detail-card">
             <h3>Common symptoms</h3>

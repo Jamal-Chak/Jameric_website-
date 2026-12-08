@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "build:client": "vite build",
     "prerender": "node scripts/prerender.mjs",
-    "build": "tsc -b && vite build && npm run prerender",
+    "build": "node scripts/generate-sitemap.mjs && tsc -b && vite build && npm run prerender",
     "preview": "vite preview",
     "test": "vitest run",
     "dev:client": "vite",

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>__SITE_ORIGIN__/</loc></url>
+  <url><loc>__SITE_ORIGIN__/services</loc></url>
+  <url><loc>__SITE_ORIGIN__/services/generator-repairs</loc></url>
+  <url><loc>__SITE_ORIGIN__/services/generator-servicing</loc></url>
+  <url><loc>__SITE_ORIGIN__/services/fault-finding</loc></url>
+  <url><loc>__SITE_ORIGIN__/about</loc></url>
+  <url><loc>__SITE_ORIGIN__/contact</loc></url>
+</urlset>

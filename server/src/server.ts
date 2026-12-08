@@ -6,10 +6,27 @@ import { previewAdapter, smtpAdapter } from './delivery.js';
 
 export function createApp(cfg = loadConfig(), adapterOverride?: any) {
   const app = express();
+  app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    next();
+  });
   app.use(express.json({ limit: '16kb' }));
-  app.use(cors({ origin: cfg.allowedOrigin, methods: ['POST', 'OPTIONS'] }));
+  const allowedOrigins = cfg.allowedOrigin.split(',').map((origin) => origin.trim()).filter(Boolean);
+  app.use(cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error('Origin not allowed'));
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+  }));
 
   const rateMap = new Map<string, number[]>();
+  const duplicateMap = new Map<string, number>();
   const WINDOW = 60_000;
   const MAX = 5;
 
@@ -29,6 +46,15 @@ export function createApp(cfg = loadConfig(), adapterOverride?: any) {
     const v = validateEnquiry(req.body, ALLOWED_SERVICES);
     if (!v.ok) {
       return res.status(400).json({ ok: false, errors: v.errors });
+    }
+    const duplicateKey = req.get('Idempotency-Key')?.trim();
+    if (duplicateKey) {
+      const now = Date.now();
+      const lastSubmission = duplicateMap.get(duplicateKey);
+      if (lastSubmission && now - lastSubmission < 10 * 60_000) {
+        return res.status(409).json({ ok: false, error: 'This enquiry was already submitted.' });
+      }
+      duplicateMap.set(duplicateKey, now);
     }
     const adapter = adapterOverride || (cfg.deliveryMode === 'preview' ? previewAdapter : smtpAdapter);
     try {

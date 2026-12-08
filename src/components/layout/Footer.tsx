@@ -7,9 +7,11 @@ export default function Footer() {
     <footer className="site-footer">
       <span>© {year} Jameric Generator Repairs and Service</span>
       <span>
-        {business.location} · <a href={business.phoneHref}>{business.phoneDisplay}</a>
+        {business.location} ·
+        <a href={business.phoneHref}>{business.phoneDisplay}</a> ·
+        <a href={business.emailHref}>{business.email}</a> ·
+        <a href={business.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
       </span>
     </footer>
   );
 }
-

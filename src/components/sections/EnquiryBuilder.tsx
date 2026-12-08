@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { services } from '../../data/services';
+import { business } from '../../data/business';
 
 interface Props {
   initialService?: string;
@@ -62,6 +63,7 @@ export default function EnquiryBuilder({ initialService = '' }: Props) {
         <div id="output">
           <div className="result" id="summary" aria-live="polite">{summary}</div>
           <button className="btn" id="copy" type="button" onClick={copy}>Copy enquiry</button>
+          <a className="btn dark" href={business.whatsappHref} target="_blank" rel="noreferrer">Open WhatsApp</a>
           <p className="status-text" id="copy-status" role="status">{status}</p>
         </div>
       )}
